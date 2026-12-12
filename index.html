@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Web Portal</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body, html { height: 100%; font-family: sans-serif; display: flex; flex-direction: column; }
+    #bar {
+      display: flex; gap: 8px; padding: 10px;
+      background: #1e1e1e; border-bottom: 1px solid #333;
+    }
+    input {
+      flex: 1; padding: 8px 12px; border-radius: 4px;
+      border: 1px solid #444; background: #2b2b2b; color: #fff; font-size: 14px;
+    }
+    button {
+      padding: 8px 16px; border: none; border-radius: 4px;
+      background: #2563eb; color: #fff; cursor: pointer; font-weight: bold;
+    }
+    button:hover { background: #1d4ed8; }
+    iframe { flex: 1; width: 100%; border: none; }
+  </style>
+</head>
+<body>
+  <form id="bar">
+    <input type="text" id="urlInput" placeholder="Enter URL (e.g., example.com)" required>
+    <button type="submit">Go</button>
+  </form>
+
+  <iframe id="viewport" src="about:blank"></iframe>
+
+  <script>
+    // Replace with your live Cloudflare Worker URL (no trailing slash)
+    const WORKER_URL = 'https://proxy.1078475.workers.dev';
+
+    document.getElementById('bar').addEventListener('submit', (e) => {
+      e.preventDefault();
+      let target = document.getElementById('urlInput').value.trim();
+      if (!target.startsWith('http://') && !target.startsWith('https://')) {
+        target = 'https://' + target;
+      }
+      document.getElementById('viewport').src = `${WORKER_URL}/?url=${encodeURIComponent(target)}`;
+    });
+  </script>
+</body>
+</html>
